@@ -195,6 +195,16 @@ longer `COMPUTER_NAMESPACE` made every isolated Bot's computer start healthy whi
 to resolve its name, reported it as not running on every action. The supervisor now gives the server the container's short
 id, which Docker also answers for, whenever the name is too long. Names that fit are used as before.
 
+### A Bot sees the images its tools return
+
+An image a tool returned, such as a Gmail attachment fetched through Composio, reached the model as
+a storage link it could not open, so "look at the photo the customer attached" could not work. The
+server now downloads it and puts the picture in front of the model on the next step, beside the
+tool's answer: https only, never a private, loopback or metadata address, at most 8 MB each and the
+newest four in a run. A picture that cannot be downloaded, including one whose link has expired by
+a later turn, is replaced by a sentence telling the model it is not there. Each picture is sent to
+the model provider on every later step of the conversation, so expect more input tokens there.
+
 ### An unreconciled app authorization always reaches the audit trail
 
 An app authorization whose vendor answer cannot be reconciled is now settled and audited together.
