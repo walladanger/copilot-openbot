@@ -195,6 +195,16 @@ longer `COMPUTER_NAMESPACE` made every isolated Bot's computer start healthy whi
 to resolve its name, reported it as not running on every action. The supervisor now gives the server the container's short
 id, which Docker also answers for, whenever the name is too long. Names that fit are used as before.
 
+### A Bot holding more tools than its model accepts says so
+
+OpenAI refuses a request carrying more than 128 tools, and a built-in Bot past that (General
+Assistant reached 279 after one app approval) showed "Thinking" and then nothing on every message,
+with no error anywhere. Such a run is now refused before the model is called: the person sees which
+Bot, how many tools it would have been offered, the limit, and that an administrator can narrow its
+grants on the Bot's page. The server logs `tool_limit_exceeded` and the audit trail records
+`agent.tool_limit_refused`, shown under Blocked. Only OpenAI's documented limit is enforced, and only
+on OpenAI's own hosts: Claude and an `OPENAI_BASE_URL` naming another host are not limited.
+
 ### An unreconciled app authorization always reaches the audit trail
 
 An app authorization whose vendor answer cannot be reconciled is now settled and audited together.
